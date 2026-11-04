@@ -1,0 +1,23 @@
+{
+  "name": "赵海生",
+  "gender": "male",
+  "birthYear": 1972,
+  "family": "渔民家庭，兄弟三人",
+  "education": "高中",
+  "initialWealth": "一般",
+  "initialHealth": "好",
+  "personality": "胆大、仗义、冲动",
+  "values": "义气、及时行乐",
+  "abilities": "水性好、会看天",
+  "flaws": "赌性、不听劝",
+  "initiative": "高",
+  "attachment": "回避型",
+  "riskPreference": "激进",
+  "goals": {
+    "career": "自己的船",
+    "wealth": "翻新房子",
+    "family": "儿子上大学",
+    "emotion": "有个知冷知热的人",
+    "self": "活出个样子"
+  }
+}

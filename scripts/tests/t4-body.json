@@ -1,0 +1,23 @@
+{
+  "name": "林小满",
+  "gender": "female",
+  "birthYear": 2007,
+  "family": "县城个体户，父母开小超市",
+  "education": "高中",
+  "initialWealth": "一般",
+  "initialHealth": "良好",
+  "personality": "好奇、社恐、嘴毒",
+  "values": "自我实现",
+  "abilities": "擅长短视频剪辑、网感好",
+  "flaws": "三分钟热度",
+  "initiative": "高",
+  "attachment": "回避型",
+  "riskPreference": "中性",
+  "goals": {
+    "career": "做内容",
+    "wealth": "经济独立",
+    "family": "不催婚",
+    "emotion": "找到同频的人",
+    "self": "活成自己喜欢的样子"
+  }
+}

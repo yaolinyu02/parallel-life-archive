@@ -1,0 +1,23 @@
+{
+  "name": "周桂兰",
+  "gender": "female",
+  "birthYear": 1960,
+  "family": "城郊农户，家中长女，下有弟妹",
+  "education": "初中",
+  "initialWealth": "手头紧",
+  "initialHealth": "弱鸡",
+  "personality": "能忍、寡言、认死理",
+  "values": "家庭责任",
+  "abilities": "吃苦耐劳、手巧",
+  "flaws": "不肯求人、爱硬扛",
+  "initiative": "中",
+  "attachment": "安全型",
+  "riskPreference": "保守",
+  "goals": {
+    "career": "在化工厂干到退休",
+    "wealth": "攒够给弟弟娶媳妇的钱",
+    "family": "把女儿供出农村",
+    "emotion": "和老伴相守到老",
+    "self": "别给任何人添麻烦"
+  }
+}

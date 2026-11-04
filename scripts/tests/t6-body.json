@@ -1,0 +1,23 @@
+{
+  "name": "程野",
+  "gender": "male",
+  "birthYear": 1995,
+  "family": "地级市双职工家庭，父母在银行",
+  "education": "本科",
+  "initialWealth": "温饱",
+  "initialHealth": "身体一般",
+  "personality": "野心大、急躁、聪明",
+  "values": "财务自由",
+  "abilities": "编程、自学能力强、英语好",
+  "flaws": "赌性、熬夜、不听劝",
+  "initiative": "高",
+  "attachment": "回避型",
+  "riskPreference": "激进",
+  "goals": {
+    "career": "进大厂做到技术专家",
+    "wealth": "35 岁前财务自由",
+    "family": "给父母换房",
+    "emotion": "不将就",
+    "self": "证明自己"
+  }
+}

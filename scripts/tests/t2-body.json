@@ -1,0 +1,23 @@
+{
+  "name": "周素芬",
+  "gender": "female",
+  "birthYear": 1958,
+  "family": "丧偶独居，有一子在外地，关系疏远",
+  "education": "小学",
+  "initialWealth": "拮据",
+  "initialHealth": "差",
+  "personality": "沉默、坚韧、习惯独自消化痛苦",
+  "values": "家庭平安",
+  "abilities": "缝纫、操持家务",
+  "flaws": "讳疾忌医",
+  "initiative": "低",
+  "attachment": "强",
+  "riskPreference": "保守",
+  "goals": {
+    "career": "守住裁缝铺",
+    "wealth": "攒够养老钱",
+    "family": "与儿子和解",
+    "emotion": "有个伴",
+    "self": "安静终老"
+  }
+}

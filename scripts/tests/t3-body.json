@@ -1,0 +1,23 @@
+{
+  "name": "陈子昂",
+  "gender": "male",
+  "birthYear": 1990,
+  "family": "城市中产家庭，父母都是国企职工",
+  "education": "大学",
+  "initialWealth": "小康",
+  "initialHealth": "好",
+  "personality": "热衷新鲜事物、躁动、不甘平庸",
+  "values": "出人头地",
+  "abilities": "编程、写作",
+  "flaws": "浮躁、容易半途而废",
+  "initiative": "高",
+  "attachment": "一般",
+  "riskPreference": "激进",
+  "goals": {
+    "career": "做一家互联网公司",
+    "wealth": "财务自由",
+    "family": "让父母过上好日子",
+    "emotion": "找到能一起折腾的伴侣",
+    "self": "留下一点自己的作品"
+  }
+}
