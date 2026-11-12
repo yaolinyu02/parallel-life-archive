@@ -21,7 +21,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F4F1EA] pb-12 font-serif">
+    <main className="min-h-dvh bg-[#F4F1EA] pb-12 font-serif">
       <header className="sticky top-0 z-20 bg-[#F4F1EA]/90 backdrop-blur border-b border-[#D4CEBF]">
         <div className="max-w-md mx-auto px-4 py-3 flex items-center gap-3">
           <Link href="/" className="p-2 -ml-2 text-[#5C554B] hover:text-[#2D2A26]"><ArrowLeft className="w-5 h-5" /></Link>

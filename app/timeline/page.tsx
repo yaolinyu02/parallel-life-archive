@@ -19,7 +19,7 @@ export default function TimelinePage() {
 
   if (!mounted) {
     return (
-      <main className="min-h-screen bg-[#F4F1EA] flex items-center justify-center">
+      <main className="min-h-dvh bg-[#F4F1EA] flex items-center justify-center">
         <p className="text-sm text-[#8B7D6B] tracking-widest">正在调阅档案...</p>
       </main>
     );
@@ -27,7 +27,7 @@ export default function TimelinePage() {
 
   if (!timeline || !character) {
     return (
-      <main className="min-h-screen bg-[#F4F1EA] flex items-center justify-center px-6">
+      <main className="min-h-dvh bg-[#F4F1EA] flex items-center justify-center px-6">
         <div className="max-w-md w-full bg-[#FDFCF9] rounded-sm border border-[#D4CEBF] p-6 text-center flex flex-col gap-4 shadow-sm">
           <h1 className="text-lg font-medium text-[#2D2A26]">暂无人生记录</h1>
           <p className="text-sm text-[#5C554B]">先设定一个角色，开始他的一生。</p>
@@ -44,11 +44,11 @@ export default function TimelinePage() {
   const stageReports = timeline.stages;
 
   return (
-    <main className="min-h-screen bg-[#F4F1EA] pb-32 font-serif">
+    <main className="min-h-dvh bg-[#F4F1EA] pb-32 font-serif">
       {/* 顶部信息栏 - 档案标签 */}
       <header className="sticky top-0 z-20 bg-[#F4F1EA]/90 backdrop-blur border-b border-[#D4CEBF]">
         <div className="max-w-md mx-auto px-4 py-3 flex items-center gap-3">
-          <Link href="/" className="p-2 -ml-2 text-[#5C554B] hover:text-[#2D2A26]">
+          <Link href="/" aria-label="返回首页" className="flex items-center justify-center min-w-[44px] min-h-[44px] -ml-2 text-[#5C554B] hover:text-[#2D2A26]">
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div className="flex-1 min-w-0">
@@ -78,7 +78,7 @@ export default function TimelinePage() {
               <button
                 type="button"
                 onClick={() => setExpandedStage(isOpen ? null : range)}
-                className="flex items-center gap-3 w-full text-left group"
+                className="flex items-center gap-3 w-full min-h-[44px] text-left group"
               >
                 <div className="w-6 h-6 rounded-full bg-[#F4F1EA] border-2 border-[#8B7D6B] flex items-center justify-center shrink-0 group-hover:border-[#2D2A26] transition-colors">
                   <div className="w-1.5 h-1.5 bg-[#8B7D6B] rounded-full group-hover:bg-[#2D2A26]" />
@@ -111,7 +111,7 @@ export default function TimelinePage() {
                           <button
                             type="button"
                             onClick={() => setExpandedYear(yearOpen ? null : y.age)}
-                            className="flex items-center gap-3 px-4 py-3 text-left hover:bg-[#F9F8F4] transition-colors"
+                            className="flex items-center gap-3 px-4 py-3 min-h-[44px] text-left hover:bg-[#F9F8F4] transition-colors"
                           >
                             <span className="text-xs font-bold text-[#8B7D6B] w-10 shrink-0 font-sans">
                               {y.age} 岁
@@ -157,7 +157,7 @@ export default function TimelinePage() {
       </div>
 
       {/* 悬浮操作栏 */}
-      <div className="fixed bottom-0 left-0 right-0 bg-[#F4F1EA]/90 backdrop-blur border-t border-[#D4CEBF] z-20">
+      <div className="fixed bottom-0 left-0 right-0 bg-[#F4F1EA]/90 backdrop-blur border-t border-[#D4CEBF] z-20 pb-safe">
         <div className="max-w-md mx-auto px-4 py-3 flex gap-3 font-sans">
           <Link
             href="/edit"

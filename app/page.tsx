@@ -3,7 +3,7 @@ import { Sparkles, Play, GitBranch, Settings as SettingsIcon, BookOpen } from "l
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center px-6 py-12">
+    <main className="min-h-dvh flex flex-col items-center justify-center px-6 py-12">
       <div className="w-full max-w-md flex flex-col items-center gap-10">
         
         {/* 档案印章与标题区 */}

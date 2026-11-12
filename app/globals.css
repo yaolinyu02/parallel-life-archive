@@ -54,3 +54,14 @@ body {
     animation: none !important;
   }
 }
+
+/* 移动端动态视口：地址栏收起/展开时不再留白或裁切 */
+.min-h-dvh {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* 底部固定栏适配 iPhone 安全区（Home 指示条） */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}

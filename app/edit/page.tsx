@@ -8,6 +8,7 @@ import { useAppStore } from "@/lib/store";
 import { TOTAL_CHANCE, CHANCE_TYPES, CHANCE_INTENSITIES } from "@/lib/constants";
 import { CHANCE_CARDS_BY_TYPE, ChanceCard } from "@/lib/chance-cards";
 import { ChanceType, ChanceIntensity, Person, RelationType } from "@/lib/types";
+import { fetchJsonWithTimeout } from "@/lib/net";
 
 export default function EditPage() {
   const router = useRouter();
@@ -39,11 +40,11 @@ export default function EditPage() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  if (!mounted) return <main className="min-h-screen bg-[#F4F1EA] flex items-center justify-center"><p className="text-sm text-[#8B7D6B] tracking-widest font-serif">正在调阅档案...</p></main>;
+  if (!mounted) return <main className="min-h-dvh bg-[#F4F1EA] flex items-center justify-center"><p className="text-sm text-[#8B7D6B] tracking-widest font-serif">正在调阅档案...</p></main>;
 
   if (!timeline || !character) {
     return (
-      <main className="min-h-screen bg-[#F4F1EA] flex items-center justify-center px-6">
+      <main className="min-h-dvh bg-[#F4F1EA] flex items-center justify-center px-6">
         <div className="max-w-md w-full bg-[#FDFCF9] rounded-sm border border-[#D4CEBF] p-6 text-center flex flex-col gap-4 shadow-sm font-serif">
           <h1 className="text-lg font-medium text-[#2D2A26]">暂无档案</h1>
           <Link href="/create" className="px-4 py-2 mt-2 rounded-sm bg-[#2D2A26] text-[#F4F1EA] text-sm inline-block">去创建角色</Link>
@@ -53,7 +54,7 @@ export default function EditPage() {
   }
 
   if (!pendingChances || !pendingPersons) {
-    return <main className="min-h-screen bg-[#F4F1EA] flex items-center justify-center"><p className="text-sm text-[#8B7D6B] tracking-widest font-serif">加载中...</p></main>;
+    return <main className="min-h-dvh bg-[#F4F1EA] flex items-center justify-center"><p className="text-sm text-[#8B7D6B] tracking-widest font-serif">加载中...</p></main>;
   }
 
   const used = pendingChances.length;
@@ -92,34 +93,33 @@ export default function EditPage() {
     setRegenError(null);
 
     try {
-      const res = await fetch("/api/regenerate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          character,
-          originalTimeline: timeline,
-          modifiedChances: pendingChances,
-          modifiedPersons: pendingPersons,
-          earliestModifiedYear,
-        }),
+      const data = await fetchJsonWithTimeout<{
+        timeline: Parameters<typeof replaceTimelineAndSave>[0];
+        lifeReview: Parameters<typeof replaceTimelineAndSave>[1];
+      }>("/api/regenerate", {
+        character,
+        originalTimeline: timeline,
+        modifiedChances: pendingChances,
+        modifiedPersons: pendingPersons,
+        earliestModifiedYear,
       });
 
-      const json = await res.json();
-      if (!res.ok || !json.success || !json.data) throw new Error(json.error || `请求失败（${res.status}）`);
-
-      replaceTimelineAndSave(json.data.timeline, json.data.lifeReview);
+      replaceTimelineAndSave(data.timeline, data.lifeReview);
       router.push("/timeline");
     } catch (err) {
-      setRegenError(err instanceof Error ? err.message : "未知错误");
+      setRegenError(
+        err instanceof Error ? err.message : "重算失败，请检查网络后重试"
+      );
+    } finally {
       setRegenerating(false);
     }
   };
 
   return (
-    <main className="min-h-screen bg-[#F4F1EA] pb-28 font-serif">
+    <main className="min-h-dvh bg-[#F4F1EA] pb-28 font-serif">
       <header className="sticky top-0 z-20 bg-[#F4F1EA]/90 backdrop-blur border-b border-[#D4CEBF]">
         <div className="max-w-md mx-auto px-4 py-3 flex items-center gap-3">
-          <button type="button" onClick={handleCancel} className="p-2 -ml-2 text-[#5C554B] hover:text-[#2D2A26]">
+          <button type="button" onClick={handleCancel} aria-label="返回" className="flex items-center justify-center min-w-[44px] min-h-[44px] -ml-2 text-[#5C554B] hover:text-[#2D2A26]">
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div className="flex-1">
@@ -145,7 +145,7 @@ export default function EditPage() {
                   <div className="text-sm text-[#2D2A26] truncate">{c.year} 岁 · {c.type} · {c.name}</div>
                   <div className="text-xs text-[#8B7D6B] mt-0.5">来源：{c.source} · 强度：{c.intensity}</div>
                 </div>
-                <button type="button" onClick={() => removeChance(c.id)} className="p-2 text-[#8B7D6B] hover:text-[#A33B3B] transition-colors">
+                <button type="button" onClick={() => removeChance(c.id)} aria-label={`删除机缘 ${c.name}`} className="flex items-center justify-center min-w-[44px] min-h-[44px] -my-2 text-[#8B7D6B] hover:text-[#A33B3B] transition-colors">
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
@@ -178,7 +178,7 @@ export default function EditPage() {
                   <div className="text-sm text-[#2D2A26] truncate">{p.name} · {p.relation}</div>
                   <div className="text-xs text-[#8B7D6B] mt-0.5 truncate">{p.personality}</div>
                 </div>
-                <button type="button" onClick={() => setEditingPerson(p)} className="p-2 text-[#8B7D6B] hover:text-[#2D2A26] transition-colors">
+                <button type="button" onClick={() => setEditingPerson(p)} aria-label={`修改人物 ${p.name}`} className="flex items-center justify-center min-w-[44px] min-h-[44px] -my-2 text-[#8B7D6B] hover:text-[#2D2A26] transition-colors">
                   <Pencil className="w-4 h-4" />
                 </button>
               </div>
@@ -193,7 +193,7 @@ export default function EditPage() {
         </div>
       )}
 
-      <div className="fixed bottom-0 left-0 right-0 bg-[#F4F1EA]/90 backdrop-blur border-t border-[#D4CEBF] z-20">
+      <div className="fixed bottom-0 left-0 right-0 bg-[#F4F1EA]/90 backdrop-blur border-t border-[#D4CEBF] z-20 pb-safe">
         <div className="max-w-md mx-auto px-4 py-3 flex gap-3 font-sans">
           <button type="button" onClick={handleCancel} className="flex-1 px-4 py-2.5 rounded-sm bg-[#FDFCF9] border border-[#D4CEBF] text-[#5C554B] text-sm hover:bg-white shadow-sm">取消</button>
           <button
@@ -245,7 +245,7 @@ function ChancePicker({ onClose, onConfirm }: { onClose: () => void; onConfirm: 
       <div className="w-full max-w-md bg-[#F4F1EA] rounded-t-lg max-h-[85vh] flex flex-col shadow-2xl">
         <div className="flex items-center justify-between px-4 py-4 border-b border-[#D4CEBF] bg-[#FDFCF9]">
           <h3 className="text-base font-bold text-[#2D2A26] font-serif tracking-wide">插入新机缘</h3>
-          <button type="button" onClick={onClose} className="p-2 text-[#8B7D6B] hover:text-[#2D2A26]"><X className="w-5 h-5" /></button>
+          <button type="button" onClick={onClose} aria-label="关闭" className="flex items-center justify-center min-w-[44px] min-h-[44px] -mr-2 text-[#8B7D6B] hover:text-[#2D2A26]"><X className="w-5 h-5" /></button>
         </div>
         <div className="px-4 py-3 border-b border-[#D4CEBF] bg-[#F9F8F4]">
           <div className="flex flex-wrap gap-1.5">
@@ -312,7 +312,7 @@ function PersonEditModal({ person, onClose, onSave }: { person: Person; onClose:
       <div className="w-full max-w-sm bg-[#F4F1EA] rounded-sm shadow-2xl flex flex-col">
         <div className="px-5 py-4 border-b border-[#D4CEBF] bg-[#FDFCF9] flex items-center justify-between">
           <h3 className="text-base font-bold text-[#2D2A26] font-serif tracking-wide">修改人物</h3>
-          <button onClick={onClose} className="p-1 -mr-1 text-[#8B7D6B] hover:text-[#2D2A26]"><X className="w-5 h-5" /></button>
+          <button onClick={onClose} aria-label="关闭" className="flex items-center justify-center min-w-[44px] min-h-[44px] -mr-2 text-[#8B7D6B] hover:text-[#2D2A26]"><X className="w-5 h-5" /></button>
         </div>
         <div className="p-5 flex flex-col gap-4">
           <div>

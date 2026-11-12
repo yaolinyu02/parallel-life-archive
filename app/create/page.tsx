@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Shuffle, Sparkles } from "lucide-react";
-import { Character, Gender, Timeline, LifeReview, ApiResponse } from "@/lib/types";
+import { Character, Gender, Timeline, LifeReview } from "@/lib/types";
 import { useAppStore } from "@/lib/store";
 import { mockData } from "@/lib/mock-data";
+import { fetchJsonWithTimeout } from "@/lib/net";
 
 const initialForm: Character = {
   id: "char_local",
@@ -96,40 +97,34 @@ export default function CreatePage() {
       };
       setCharacter(characterForAI);
 
-      const res = await fetch("/api/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(characterForAI),
-      });
+      const data = await fetchJsonWithTimeout<{
+        timeline: Timeline;
+        lifeReview: LifeReview;
+      }>("/api/generate", characterForAI);
 
-      const json: ApiResponse<{ timeline: Timeline; lifeReview: LifeReview }> =
-        await res.json();
-
-      if (!res.ok || !json.success || !json.data) {
-        throw new Error(json.error || `请求失败（${res.status}）`);
-      }
-
-      setTimeline(json.data.timeline);
-      if (json.data.lifeReview) {
-        setLifeReview(json.data.lifeReview);
+      setTimeline(data.timeline);
+      if (data.lifeReview) {
+        setLifeReview(data.lifeReview);
       }
       // 等 state 更新后再存档
       setTimeout(() => saveCurrentAsRecord(), 0);
       router.push("/timeline");
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "未知错误";
-      setError(msg);
+      setError(
+        err instanceof Error ? err.message : "生成失败，请检查网络后重试"
+      );
+    } finally {
       setLoading(false);
     }
   };
 
   return (
-    <main className="min-h-screen bg-[#F4F1EA] pb-28">
+    <main className="min-h-dvh bg-[#F4F1EA] pb-28">
       <header className="sticky top-0 z-10 bg-[#F4F1EA]/90 backdrop-blur border-b border-[#D4CEBF]">
         <div className="max-w-md mx-auto flex items-center px-4 py-3">
           <Link
             href="/"
-            className="p-2 -ml-2 text-[#8B7D6B] hover:text-[#2D2A26]"
+            className="flex items-center justify-center min-w-[44px] min-h-[44px] -ml-2 text-[#8B7D6B] hover:text-[#2D2A26]"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
@@ -364,7 +359,7 @@ export default function CreatePage() {
         </button>
       </div>
 
-      <div className="fixed bottom-0 left-0 right-0 bg-[#F4F1EA]/90 backdrop-blur border-t border-[#D4CEBF]">
+      <div className="fixed bottom-0 left-0 right-0 bg-[#F4F1EA]/90 backdrop-blur border-t border-[#D4CEBF] pb-safe">
         <div className="max-w-md mx-auto px-4 py-3 flex flex-col gap-2">
           {error && (
             <div className="text-xs text-rose-600 bg-rose-50 border border-rose-100 rounded-lg px-3 py-2">
